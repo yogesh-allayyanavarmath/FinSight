@@ -1,0 +1,106 @@
+{
+  "retrieval_cases": [
+    {
+      "id": "ret-01",
+      "query": "minimum credit score and DTI for prime tier auto approve",
+      "expected_doc": "commercial_p2p_underwriting_policy.pdf",
+      "expected_page": 1,
+      "must_contain": "720"
+    },
+    {
+      "id": "ret-02",
+      "query": "standard tier maximum DTI ratio and LTI ratio",
+      "expected_doc": "commercial_p2p_underwriting_policy.pdf",
+      "expected_page": 1,
+      "must_contain": "43.0%"
+    },
+    {
+      "id": "ret-03",
+      "query": "credit utilization above 75 percent manual review trigger",
+      "expected_doc": "commercial_p2p_underwriting_policy.pdf",
+      "expected_page": 2,
+      "must_contain": "75.0%"
+    },
+    {
+      "id": "ret-04",
+      "query": "hard credit inquiries within last 6 months escalation",
+      "expected_doc": "commercial_p2p_underwriting_policy.pdf",
+      "expected_page": 2,
+      "must_contain": "inquiries"
+    },
+    {
+      "id": "ret-05",
+      "query": "automatic decline threshold credit score below 620 or DTI above 50",
+      "expected_doc": "commercial_p2p_underwriting_policy.pdf",
+      "expected_page": 2,
+      "must_contain": "620"
+    },
+    {
+      "id": "ret-06",
+      "query": "ML delinquency probability automatic decline threshold 0.45",
+      "expected_doc": "commercial_p2p_underwriting_policy.pdf",
+      "expected_page": 2,
+      "must_contain": "0.45"
+    },
+    {
+      "id": "ret-07",
+      "query": "W-2 salaried borrowers pay stubs tax transcript verification",
+      "expected_doc": "income_verification_and_compliance_policy.pdf",
+      "expected_page": 1,
+      "must_contain": "pay stubs"
+    },
+    {
+      "id": "ret-08",
+      "query": "self-employed borrowers Schedule C K-1 liquid cash reserves",
+      "expected_doc": "income_verification_and_compliance_policy.pdf",
+      "expected_page": 1,
+      "must_contain": "Schedule C"
+    },
+    {
+      "id": "ret-09",
+      "query": "adverse action explainability prohibited attributes fair lending",
+      "expected_doc": "income_verification_and_compliance_policy.pdf",
+      "expected_page": 2,
+      "must_contain": "Prohibited attributes"
+    },
+    {
+      "id": "ret-10",
+      "query": "employment tenure under 1 year loans exceeding 25000",
+      "expected_doc": "commercial_p2p_underwriting_policy.pdf",
+      "expected_page": 2,
+      "must_contain": "25,000"
+    }
+  ],
+  "decision_cases": [
+    {
+      "id": "dec-01",
+      "pdf": "app_01_prime_approve.pdf",
+      "expected_decision": "APPROVE_PRIME",
+      "expected_risk_band": "LOW"
+    },
+    {
+      "id": "dec-02",
+      "pdf": "app_02_standard_approve.pdf",
+      "expected_decision": "APPROVE_STANDARD",
+      "expected_risk_band": "LOW"
+    },
+    {
+      "id": "dec-03",
+      "pdf": "app_03_borderline_review.pdf",
+      "expected_decision": "MANUAL_REVIEW",
+      "expected_risk_band": "MEDIUM"
+    },
+    {
+      "id": "dec-04",
+      "pdf": "app_04_high_dti_decline.pdf",
+      "expected_decision": "DECLINE",
+      "expected_risk_band": "HIGH"
+    },
+    {
+      "id": "dec-05",
+      "pdf": "app_05_recent_delinquency_decline.pdf",
+      "expected_decision": "DECLINE",
+      "expected_risk_band": "HIGH"
+    }
+  ]
+}

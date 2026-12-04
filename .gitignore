@@ -1,0 +1,14 @@
+.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+.env
+qdrant_data/
+data/policies/*.pdf
+data/applications/*.pdf
+data/synthetic_loans.csv
+artifacts/*.joblib
+!data/**/.gitkeep
+!artifacts/.gitkeep
